@@ -67,6 +67,7 @@ set $tag8 "8:&#xf02d;"
 bindsym $mod+1 workspace $tag1
 bindsym $mod+2 exec --no-startup-id ~/.config/sway/emacs.pl
 for_window [class="^[eE]macs$"] move container to workspace $tag2
+for_window [app_id="^[eE]macs$"] move container to workspace $tag2
 bindsym $mod+3 workspace $tag3
 bindsym $mod+4 workspace $tag4
 bindsym $mod+5 workspace $tag5
