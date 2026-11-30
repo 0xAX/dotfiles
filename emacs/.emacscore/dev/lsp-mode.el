@@ -41,15 +41,15 @@
 ;; Enable header for the splash window with LSP documentation
 (setq lsp-ui-doc-header t)
 
-;; Enable LSP documentation window but disable it during isearch to prevent interrupting search
-(progn
-  (setq lsp-ui-doc-show-with-cursor t)
-  (add-hook 'isearch-mode-hook
-            (lambda ()
-              (setq-local lsp-ui-doc-show-with-cursor nil)))
-  (add-hook 'isearch-mode-end-hook
-            (lambda ()
-              (setq-local lsp-ui-doc-show-with-cursor t))))
+;; The documentation popup is shown on demand, next to the symbol, and
+;; goes away on the next command.  The one-line signature in the echo
+;; area still follows the cursor.
+(setq lsp-ui-doc-show-with-cursor nil
+      lsp-ui-doc-position 'at-point)
+
+;; C-h h - documentation for the symbol at point.  Globally this is
+;; `view-hello-file'.
+(define-key lsp-mode-map (kbd "C-h h") #'lsp-ui-doc-glance)
 
 (setq lsp-ui-doc-include-signature t)
 (setq lsp-ui-doc-use-childframe t)
