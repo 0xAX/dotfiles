@@ -203,6 +203,7 @@ Asks for their passphrase once instead of once per encrypted file."
 (with-eval-after-load 'org
   (load "~/.emacscore/org/org-babel.el")
   (load "~/.emacscore/org/org-ui.el")
-  (load "~/.emacscore/org/org-latex.el"))
+  (load "~/.emacscore/org/org-latex.el")
+  (load "~/.emacscore/org/org-bookshelf.el"))
 
 (add-hook 'org-mode-hook 'org-fragtog-mode)
