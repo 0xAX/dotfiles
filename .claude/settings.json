@@ -138,6 +138,18 @@
     "docs-private@cennso-ai": true,
     "gopls-lsp@claude-plugins-official": true
   },
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ls -1t ~/.claude/backups/.claude.json.backup.* 2>/dev/null | tail -n +3 | xargs -r rm -- 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  },
   "tui": "fullscreen",
   "theme": "dark"
 }
