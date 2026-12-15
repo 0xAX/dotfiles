@@ -77,6 +77,7 @@ case $1 in
             [ -e "$f" ] && cp -r "$f" "$DOTFILES"/.claude/skills/
         done
     fi
+    test -d "$HOME"/.claude/hooks && cp -r "$HOME"/.claude/hooks "$DOTFILES"/.claude/
 
     # Copy firefox settings
     if test -n "$MOZILLA_PROFILE_DIR"; then
@@ -158,6 +159,7 @@ case $1 in
     mkdir -p "$HOME"/.claude
     cp -r "$DOTFILES"/.claude/settings.json "$HOME"/.claude
     cp -r "$DOTFILES"/.claude/skills "$HOME"/.claude
+    cp -r "$DOTFILES"/.claude/hooks "$HOME"/.claude
 
     # Copy mail scripts and configuration
     cp -r "$DOTFILES"/mail/.mail "$HOME"/
