@@ -8,6 +8,7 @@
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2"
   },
   "includeCoAuthoredBy": false,
+  "bashEditDiffEnabled": true,
   "permissions": {
     "deny": [
       "Bash(sudo *)",
@@ -128,7 +129,8 @@
       "Bash(rmdir *)",
       "Bash(rustup update:*)",
       "Bash(rustup install:*)",
-      "Bash(wget *)"
+      "Bash(wget *)",
+      "Edit(~/work/**)"
     ],
     "defaultMode": "manual"
   },
@@ -140,6 +142,15 @@
   },
   "hooks": {
     "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/edit-tool-only.sh"
+          }
+        ]
+      },
       {
         "matcher": "Write|Edit|MultiEdit|NotebookEdit",
         "hooks": [
