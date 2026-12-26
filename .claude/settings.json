@@ -8,7 +8,6 @@
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2"
   },
   "includeCoAuthoredBy": false,
-  "bashEditDiffEnabled": true,
   "permissions": {
     "deny": [
       "Bash(sudo *)",
@@ -134,12 +133,7 @@
     ],
     "defaultMode": "manual"
   },
-  "model": "opus[1m]",
-  "enabledPlugins": {
-    "docs@cennso-ai": false,
-    "docs-private@cennso-ai": true,
-    "gopls-lsp@claude-plugins-official": true
-  },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -181,6 +175,13 @@
         ]
       }
     ]
+  },
+  "bashEditDiffEnabled": true,
+  "enabledPlugins": {
+    "docs@cennso-ai": false,
+    "docs-private@cennso-ai": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": true
   },
   "tui": "fullscreen",
   "theme": "dark"
