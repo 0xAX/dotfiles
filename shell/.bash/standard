@@ -185,6 +185,7 @@ alias gr="git restore"
 alias gp="git push"
 alias gu="git pull"
 alias gru="git status --porcelain | grep ? | sed -e "s/??\s//" | xargs rm -rf"
+alias gcml="git commit -s -S -v -F - <<'EOF'"
 
 # kubectl/k8s aliases
 alias k="kubectl"
