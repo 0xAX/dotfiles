@@ -127,3 +127,5 @@ tools/xz-include/obj
 tools/xz-lib/obj
 tools/yacc/obj
 tools/zic/obj
+
+**/.claude/settings.local.json

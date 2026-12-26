@@ -178,8 +178,12 @@
 (straight-use-package
  '(nord-theme :type git :host github :repo "nordtheme/emacs"
               :local-repo "nord-emacs"))
+;; Use the Org shipped with Emacs: org-roam depends on org, and straight
+;; would otherwise clone and build a second copy of it.
+(straight-use-package '(org :type built-in))
 (straight-use-package 'org-bullets)
 (straight-use-package 'org-fragtog)
+(straight-use-package 'org-roam)
 (straight-use-package 'rainbow-mode)
 (straight-use-package 'rfc-mode)
 (straight-use-package 'rust-mode)

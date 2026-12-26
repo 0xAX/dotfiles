@@ -198,6 +198,7 @@ Asks for their passphrase once instead of once per encrypted file."
 (load "~/.emacscore/org/org-api.el")
 (load "~/.emacscore/org/org-keybindings.el")
 (load "~/.emacscore/org/org-markdown.el")
+(load "~/.emacscore/org/org-roam.el")
 
 ;; these need org itself
 (with-eval-after-load 'org
