@@ -4,6 +4,22 @@
 ;; `org-roam-db-location' in its .dir-locals.el.  Everywhere else the
 ;; default ~/org-roam is used.
 
+(defun my-org-roam-menu ()
+  "Ask what to do with the org-roam notes and do it.
+Unlike the C-c keys below, this also works when text is selected:
+`cua-mode' then uses C-c to copy."
+  (interactive)
+  (call-interactively
+   (pcase (car (read-multiple-choice
+                "Notes:"
+                '((?f "find note")
+                  (?i "insert link")
+                  (?l "links to this note"))))
+     (?f 'org-roam-node-find)
+     (?i 'org-roam-node-insert)
+     (?l 'org-roam-buffer-toggle))))
+
+(global-set-key [f12] 'my-org-roam-menu)
 (global-set-key (kbd "C-c n f") 'org-roam-node-find)
 (global-set-key (kbd "C-c n i") 'org-roam-node-insert)
 (global-set-key (kbd "C-c n l") 'org-roam-buffer-toggle)
@@ -21,6 +37,11 @@
                            (list (org-roam-node-title node)))
                    " > ")))
   (setq org-roam-node-display-template "${hierarchy}")
+
+  ;; Start the search empty.  By default the selected text is put there,
+  ;; but it is the link description and rarely matches a title.
+  (define-advice org-roam-node-read (:filter-args (args) start-empty)
+    (cons nil (cdr args)))
 
   (make-directory (default-value 'org-roam-directory) t)
   (org-roam-db-autosync-mode)

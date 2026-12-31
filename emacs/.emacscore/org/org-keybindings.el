@@ -20,6 +20,8 @@
   (define-key org-mode-map [(shift up)] nil)
   ;; show the help for special symbols
   (define-key org-mode-map (kbd "C-x C-m") 'org-entities-help)
+  ;; create an ID for the current heading or file (org-roam node)
+  (define-key org-mode-map (kbd "C-c i") 'org-id-get-create)
 
   ;; Remap the change priority keys to use the UP or DOWN key
   (define-key org-mode-map (kbd "C-c <up>") 'org-priority-up)
