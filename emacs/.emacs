@@ -63,6 +63,12 @@
 (defvar user-emacs-configuration-directory "~/.emacscore"
   "Directory with the secondary configuration.")
 
+;; Keep what Custom saves, like the answers about .dir-locals.el, out of
+;; this file.  Never save faces: the themes set them.
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+(load custom-file t)
+(advice-add 'custom-save-faces :override #'ignore)
+
 ;; Set history for transient
 (setq transient-history-file
       (concat user-emacs-configuration-directory "/transient/" "transient-history.el"))
